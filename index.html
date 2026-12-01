@@ -3,203 +3,322 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مشاريعي | My Projects</title>
+    <title>مشاريعي ومواقفي | Shahwan00</title>
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
+            --bg-primary: #070b14;
+            --bg-secondary: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.72);
+            --card-border: rgba(148, 163, 184, 0.16);
             --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-hover: #0284c7;
-            --badge-bg: rgba(56, 189, 248, 0.15);
+            --text-sub: #94a3b8;
+            --accent-1: #38bdf8;
+            --accent-2: #818cf8;
+            --accent-3: #2dd4bf;
+            --glow: rgba(56, 189, 248, 0.22);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.14), transparent 40%),
+                radial-gradient(circle at 50% 95%, rgba(45, 212, 191, 0.10), transparent 45%),
+                var(--bg-primary);
             color: var(--text-main);
-            line-height: 1.6;
-            padding: 2rem 1rem;
+            line-height: 1.7;
+            padding: 2.5rem 1.25rem 4rem;
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1160px;
             margin: 0 auto;
         }
 
-        header {
+        /* ================= الهيدر ================= */
+        .hero {
             text-align: center;
-            margin-bottom: 3rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid #334155;
+            padding: 2.5rem 1.5rem;
+            margin-bottom: 2.5rem;
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.65), rgba(15, 23, 42, 0.85));
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
         }
 
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-1);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.9rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(90deg, #38bdf8, #a78bfa, #2dd4bf);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        header p {
-            color: var(--text-muted);
-            font-size: 1.1rem;
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto;
+            color: var(--text-sub);
+            font-size: 1.05rem;
         }
 
+        /* ================= شبكة البطاقات ================= */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
             gap: 1.5rem;
         }
 
         .card {
-            background-color: var(--card-bg);
-            border: 1px solid #334155;
-            border-radius: 16px;
-            padding: 1.5rem;
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.6rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            backdrop-filter: blur(10px);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.28s ease,
+                        box-shadow 0.28s ease;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            opacity: 0;
+            transition: opacity 0.28s ease;
         }
 
         .card:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+            transform: translateY(-7px);
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 22px 40px -12px rgba(0, 0, 0, 0.6), 0 0 25px var(--glow);
         }
 
-        .card-header {
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-top {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 1rem;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .icon-box {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 1.35rem;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.25);
         }
 
         .badge {
-            background-color: var(--badge-bg);
-            color: var(--accent);
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
-            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #e0f2fe;
+            background: rgba(2, 132, 199, 0.28);
+            border: 1px solid rgba(56, 189, 248, 0.35);
         }
 
         .card h2 {
-            font-size: 1.4rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+            font-weight: 700;
             color: #ffffff;
+            margin-bottom: 0.55rem;
         }
 
         .card p {
-            color: var(--text-muted);
+            color: var(--text-sub);
             font-size: 0.95rem;
             margin-bottom: 1.5rem;
         }
 
+        .card-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .url-preview {
+            font-size: 0.78rem;
+            color: #7dd3fc;
+            background: rgba(7, 11, 20, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            border-radius: 10px;
+            padding: 0.45rem 0.7rem;
+            direction: ltr;
+            text-align: left;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
         .btn {
-            display: inline-block;
-            text-align: center;
-            background-color: var(--accent);
-            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
             text-decoration: none;
             font-weight: 700;
-            padding: 0.75rem 1.25rem;
-            border-radius: 10px;
-            transition: background-color 0.2s ease;
+            font-size: 0.95rem;
+            color: #061021;
+            background: linear-gradient(135deg, #38bdf8, #60a5fa);
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            transition: filter 0.2s ease, transform 0.2s ease;
         }
 
         .btn:hover {
-            background-color: var(--accent-hover);
-            color: #ffffff;
+            filter: brightness(1.1);
+            transform: scale(1.01);
         }
 
+        /* ================= الفوتر ================= */
         footer {
             text-align: center;
-            margin-top: 4rem;
-            color: var(--text-muted);
+            margin-top: 3.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-sub);
             font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent-1);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <header>
-        <!-- غيّر الاسم والوصف هنا بما يناسبك -->
-        <h1>معرض أعمالي ومشاريعي</h1>
-        <p>مجموعة من المواقع والتطبيقات التي قمت بتطويرها</p>
-    </header>
+    <div class="container">
+        <header class="hero">
+            <div class="hero-tag">✦ بوابة المشاريع والمواقع</div>
+            <h1>أعمالي ومواقعي الرقمية</h1>
+            <p>مجموعة متكاملة من المواقع والأدوات المخصصة لتعلّم اللغة الإيزيدية، الكيبورد، الترجمة، والأرقام الإيزيدية في مكان واحد.</p>
+        </header>
 
-    <main class="projects-grid">
+        <main class="projects-grid">
 
-        <!-- ================= بداية بطاقة المشروع الأول ================= -->
-        <article class="card">
-            <div>
-                <div class="card-header">
-                    <!-- تصنيف الموقع (مثلاً: تعليم، أداة، تطبيق) -->
-                    <span class="badge">موقع تعليمي</span>
+            <!-- 1. موقع تعليم اللغة الإيزيدية -->
+            <article class="card">
+                <div>
+                    <div class="card-top">
+                        <div class="icon-box">📖</div>
+                        <span class="badge">تعليم اللغة</span>
+                    </div>
+                    <h2>تعليم اللغة الإيزيدية</h2>
+                    <p>موقع تعليم اللغة الإيزيدية: حروف وكلمات مع نطق صوتي واضح لتسهيل التعلّم.</p>
                 </div>
-                <!-- اسم الموقع الأول -->
-                <h2>EzidiLearn</h2>
-                <!-- وصف مختصر للموقع الأول -->
-                <p>منصة تفاعلية لتعلم اللغة الإيزيدية مع النطق الصوتي والاختبارات.</p>
-            </div>
-            <!-- ضع رابط الموقع الأول مكان علامة الشباك # بين علامتي التنصيص -->
-            <a href="https://shahwan00.github.io/Akademie-Ezidi" target="_blank" class="btn">زيارة الموقع &larr;</a>
-        </article>
-        <!-- ================= نهاية بطاقة المشروع الأول ================= -->
-
-
-        <!-- ================= بداية بطاقة المشروع الثاني ================= -->
-        <article class="card">
-            <div>
-                <div class="card-header">
-                    <!-- تصنيف الموقع الثاني -->
-                    <span class="badge">أداة لغوية</span>
+                <div class="card-footer">
+                    <div class="url-preview">https://shahwan00.github.io/</div>
+                    <a href="https://shahwan00.github.io/" target="_blank" rel="noopener noreferrer" class="btn">
+                        فتح الموقع ←
+                    </a>
                 </div>
-                <!-- اسم الموقع الثاني -->
-                <h2>أداة التحويل والكتابة</h2>
-                <!-- وصف مختصر للموقع الثاني -->
-                <p>أداة لتحويل النصوص وكتابتها بالخط الإيزيدي بسهولة وسرعة.</p>
-            </div>
-            <!-- ضع رابط الموقع الثاني مكان علامة الشباك # -->
-            <a href="#" target="_blank" class="btn">زيارة الموقع &larr;</a>
-        </article>
-        <!-- ================= نهاية بطاقة المشروع الثاني ================= -->
+            </article>
 
-
-        <!-- ================= بداية بطاقة المشروع الثالث ================= -->
-        <article class="card">
-            <div>
-                <div class="card-header">
-                    <!-- تصنيف الموقع الثالث -->
-                    <span class="badge">تطبيق ويب</span>
+            <!-- 2. كيبورد مع أرقام الإيزيدية -->
+            <article class="card">
+                <div>
+                    <div class="card-top">
+                        <div class="icon-box">⌨️</div>
+                        <span class="badge">كيبورد وأرقام</span>
+                    </div>
+                    <h2>Yazidi Keyboard</h2>
+                    <p>موقع مخصص للكيبورد مع دعم الأرقام الإيزيدية للكتابة السريعة والمباشرة.</p>
                 </div>
-                <!-- اسم الموقع الثالث -->
-                <h2>مشروعي الجديد</h2>
-                <!-- وصف مختصر للموقع الثالث -->
-                <p>اكتب هنا وصفاً مختصراً يوضح فكرة هذا الموقع وما يقدمه للزوار.</p>
-            </div>
-            <!-- ضع رابط الموقع الثالث مكان علامة الشباك # -->
-            <a href="#" target="_blank" class="btn">زيارة الموقع &larr;</a>
-        </article>
-        <!-- ================= نهاية بطاقة المشروع الثالث ================= -->
+                <div class="card-footer">
+                    <div class="url-preview">https://shahwan00.github.io/Yazidi-keyboard/</div>
+                    <a href="https://shahwan00.github.io/Yazidi-keyboard/" target="_blank" rel="noopener noreferrer" class="btn">
+                        فتح الموقع ←
+                    </a>
+                </div>
+            </article>
 
-    </main>
+            <!-- 3. موقع ترجمة اللغة الإيزيدية -->
+            <article class="card">
+                <div>
+                    <div class="card-top">
+                        <div class="icon-box">🌐</div>
+                        <span class="badge">ترجمة وتحويل</span>
+                    </div>
+                    <h2>ترجمة اللغة الإيزيدية</h2>
+                    <p>تحويل مباشر وفوري للكلمات والنصوص من العربية واللاتينية إلى الخط الإيزيدي.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="url-preview">https://shahwan00.github.io/Translate-yezidi/</div>
+                    <a href="https://shahwan00.github.io/Translate-yezidi/" target="_blank" rel="noopener noreferrer" class="btn">
+                        فتح الموقع ←
+                    </a>
+                </div>
+            </article>
 
-    <footer>
-        <p>&copy; 2026 جميع الحقوق محفوظة - Shahwan00</p>
-    </footer>
-</div>
+            <!-- 4. الأرقام الإيزيدية -->
+            <article class="card">
+                <div>
+                    <div class="card-top">
+                        <div class="icon-box">🔢</div>
+                        <span class="badge">الأرقام</span>
+                    </div>
+                    <h2>الأرقام الإيزيدية</h2>
+                    <p>صفحة متخصصة لاستعراض وتعلّم الأرقام الإيزيدية بشكل واضح ومنظّم.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="url-preview">https://shahwan00.github.io/Ezidi-Nummer/</div>
+                    <a href="https://shahwan00.github.io/Ezidi-Nummer/" target="_blank" rel="noopener noreferrer" class="btn">
+                        فتح الموقع ←
+                    </a>
+                </div>
+            </article>
+
+        </main>
+
+        <footer>
+            <p>© 2026 جميع الحقوق محفوظة — <a href="https://github.com/Shahwan00" target="_blank" rel="noopener noreferrer">Shahwan00</a></p>
+        </footer>
+    </div>
 
 </body>
 </html>
